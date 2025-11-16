@@ -1,0 +1,14 @@
+# IDE
+.vscode/
+.idea/
+
+
+# Venv
+.venv/
+
+# Python noise
+*.pyc
+__pycache__/
+
+# Secrects
+.env

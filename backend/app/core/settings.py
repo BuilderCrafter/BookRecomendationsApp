@@ -1,6 +1,5 @@
 from pydantic_settings import BaseSettings
-from pydantic import AnyUrl
-from typing import Optional, List
+from typing import List
 
 class Settings(BaseSettings):
     app_name: str = "bookrec-backend"
@@ -17,9 +16,9 @@ class Settings(BaseSettings):
     redis_url: str = "redis://localhost:6379/0"
 
     # CORS for frontend
-    cors_origins: List[str] = ["http://localhost:5173", "http://localhost:3000"]
+    cors_origins: List[str] = ["http://localhost:5173"]
 
-    # --- NEW: auth / JWT config ---
+    # Auth / JWT config
     jwt_secret_key: str = "dev-secret-change-me"   # override in .env / docker
     jwt_algorithm: str = "HS256"
     jwt_access_token_minutes: int = 60

@@ -51,7 +51,7 @@ def recommend_by_title(
     # Make users x titles pivot
     pivot = dedup.pivot(index="user_id", columns="title", values="rating")
 
-    # Ensure the seed column exists with *original casing*. We look for the exact original-cased title
+    # Ensure the seed column exists with original casing. We look for the exact original-cased title
     # that corresponds to the lowercased seed. Pick the most frequent original casing if multiple.
     seed_title_candidates = (
         df.loc[df["title_lower"].eq(seed), "title"]
@@ -99,7 +99,6 @@ def recommend_by_title(
     out = out.sort_values(by=["corr", "n_from_seed_users", "avg_rating"], ascending=[False, False, False])
 
     # Map back to book_ids (pick the most frequent book_id for a title among seed users, or any as tie)
-    # This mirrors the script’s title-centric approach while we still return a concrete book_id.
     title_to_book = (
         df_seed_users[df_seed_users["title"].isin(out["title"])]
         .groupby("title")["book_id"]

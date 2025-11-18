@@ -1,4 +1,4 @@
-# ---------- Build stage ----------
+# Build stage
 FROM node:22-alpine AS build
 
 WORKDIR /app
@@ -16,10 +16,10 @@ ENV VITE_API_BASE_URL=${VITE_API_BASE_URL}
 
 RUN npm run build
 
-# ---------- Serve stage ----------
+# Serve stage
 FROM nginx:alpine
 
-# Optional: SPA routing so /admin works on refresh
+# SPA routing so /admin works on refresh
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 
 # Copy built assets

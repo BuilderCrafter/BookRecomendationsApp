@@ -11,10 +11,7 @@ router = APIRouter(prefix="/admin", tags=["admin"])
 
 @router.post("/login", response_model=Token)
 async def admin_login(body: AdminLoginRequest):
-    if (
-        body.username != settings.admin_username
-        or body.password != settings.admin_password
-    ):
+    if body.username != settings.admin_username or body.password != settings.admin_password:
         raise HTTPException(status_code=401, detail="Incorrect username or password")
 
     token = create_access_token({"sub": body.username, "is_admin": True})
@@ -50,9 +47,7 @@ class MinCommonUpdate(BaseModel):
 
 @router.get("/settings/min-common", response_model=MinCommonResponse)
 def get_min_common(request: Request, current_admin: str = Depends(get_current_admin)):
-    return MinCommonResponse(
-        min_common_ratings=request.app.state.min_ratings
-    )
+    return MinCommonResponse(min_common_ratings=request.app.state.min_ratings)
 
 @router.post("/settings/min-common", response_model=MinCommonResponse)
 def set_min_common(request: Request, body: MinCommonUpdate, current_admin: str = Depends(get_current_admin)):

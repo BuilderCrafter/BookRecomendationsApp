@@ -21,24 +21,28 @@ def recommend(
     n: int = Query(10, ge=1, le=50),
     min_ratings: int | None = Query(None, ge=0),
 ):
+    # Use default min_ratings if none provided
     if min_ratings is None:
         min_ratings = settings.min_ratings
 
+    # Get the in memory artifact and check if it exists
     art = request.app.state.artifact
     if art is None:
         raise HTTPException(status_code=503, detail="Artifact not built yet. Call /admin/refresh first.")
 
+    # Normalize title, get artifact version create key
     ver = request.app.state.artifact_version
     norm_title = title.strip().lower()
     cache_key = f"reco:v{ver}:by_title:{norm_title}:n{n}:mc{min_ratings}"
 
-    cached = get_json(cache_key)  # expected shape: {"items":[...]} or None
+    # fast path: get already cached recommendation
+    cached = get_json(cache_key)
     if cached and isinstance(cached, dict) and isinstance(cached.get("items"), list):
         items = cached["items"]
         if len(items) >= n:
-            return items[:n]  # fast path: slice and return
+            return items[:n]
 
-    # slow path: compute (at least) n items
+    # slow path: compute n items
     recs = recommend_by_title(art, seed_title=title, top_n=n, min_common_ratings=min_ratings)
 
     # if we had fewer cached, replace with the bigger list; else create new

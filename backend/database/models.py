@@ -20,9 +20,3 @@ class Rating(Base):
     rating: Mapped[int] = mapped_column(SmallInteger, nullable=False)
     __table_args__ = (CheckConstraint("rating BETWEEN 1 AND 10", name="ck_rating_range"),)
 
-class Image(Base):
-    __tablename__ = "images"
-    book_id: Mapped[int] = mapped_column(BigInteger, ForeignKey("books.book_id", ondelete="CASCADE"), primary_key=True)
-    key_s: Mapped[str | None] = mapped_column(Text)
-    key_m: Mapped[str | None] = mapped_column(Text)
-    key_l: Mapped[str | None] = mapped_column(Text)

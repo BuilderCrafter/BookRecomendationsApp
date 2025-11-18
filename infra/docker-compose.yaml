@@ -63,6 +63,7 @@ services:
       BOOKREC_DATABASE_URL: ${APP_URL}
     working_dir: /app
     volumes:
+      - ../backend:/app:ro
       - ../data:/data:ro
     command: [ "python", "-m", "database.data_seeder.seed_data",
                "--books", "database/data_seeder/BX-Books.csv",
@@ -89,7 +90,7 @@ services:
       # app user for runtime
       BOOKREC_DATABASE_URL: ${APP_URL}
       BOOKREC_REDIS_URL: ${BOOKREC_REDIS_URL}
-      BOOKREC_CORS_ORIGINS: '["http://localhost:3000","http://localhost:5173"]'
+      BOOKREC_CORS_ORIGINS: '["http://localhost:5173"]'
       BOOKREC_ENVIRONMENT: dev
       BOOKREC_DEBUG: "true"
     ports:

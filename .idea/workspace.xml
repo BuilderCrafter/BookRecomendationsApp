@@ -4,53 +4,23 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1e6a858a-8a5d-490c-b2aa-d41380b2e2d6" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/BookRecomendations.iml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/profiles_settings.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/Dockerfile" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/app/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/app/api/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/app/api/routes_admin.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/app/api/routes_health.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/app/api/routes_reco.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/app/core/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/app/core/artifact.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/app/core/auth.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/app/core/cache.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/app/core/deps.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/app/core/settings.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/app/main.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/app/services/artifact.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/app/services/recommender.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/database/data_seeder/BX-Book-Ratings.csv" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/database/data_seeder/BX-Books.csv" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/database/data_seeder/seed_data.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/database/db.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/database/models.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/book_rec.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/Dockerfile" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/index.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/nginx.conf" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/package.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/App.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/api.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/components/AdminPanel.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/components/Layout.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/components/RecommendationForm.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/components/RecommendationTable.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/main.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/styles.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/tsconfig.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/vite.config.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/infra/.env.example" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/infra/db-init/01_create_roles.sh" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/infra/docker-compose.yaml" afterDir="false" />
+    <list default="true" id="1e6a858a-8a5d-490c-b2aa-d41380b2e2d6" name="Changes" comment="Finished base application version. Only slight modifications left">
+      <change afterPath="$PROJECT_DIR$/backend/alembic.ini" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/database/data_seeder/author_cleaning.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/app/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/database/data_seeder/cleaning_utils.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/app/api/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/database/data_seeder/publisher_cleaning.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/app/api/routes_admin.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/api/routes_admin.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/app/api/routes_reco.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/api/routes_reco.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/app/core/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/database/data_seeder/title_cleaning.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/app/core/auth.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/core/auth.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/app/core/settings.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/core/settings.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/app/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/main.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/app/services/artifact.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/services/artifact.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/app/services/recommender.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/services/recommender.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/database/data_seeder/seed_data.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/database/data_seeder/seed_data.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/database/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/database/models.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/infra/docker-compose.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/infra/docker-compose.yaml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -111,6 +81,15 @@
       <option name="presentableId" value="Default" />
       <updated>1762554232965</updated>
     </task>
+    <task id="LOCAL-00001" summary="Finished base application version. Only slight modifications left">
+      <option name="closed" value="true" />
+      <created>1763302151577</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1763302151577</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -123,5 +102,9 @@
         </entry>
       </map>
     </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Finished base application version. Only slight modifications left" />
+    <option name="LAST_COMMIT_MESSAGE" value="Finished base application version. Only slight modifications left" />
   </component>
 </project>

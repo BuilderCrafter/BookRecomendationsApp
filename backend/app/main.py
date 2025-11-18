@@ -1,11 +1,9 @@
-import threading
-
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from app.core.settings import settings
-from app.api.routes_health import router as health_router
-from app.api.routes_admin import router as admin_router
-from app.api.routes_reco import router as reco_router
+from app.core.settings import settings                      # noqa
+from app.api.routes_health import router as health_router   # noqa
+from app.api.routes_admin import router as admin_router     # noqa
+from app.api.routes_reco import router as reco_router       # noqa
 import threading
 
 def create_app() -> FastAPI:

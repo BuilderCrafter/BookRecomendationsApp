@@ -46,10 +46,7 @@ const App: React.FC = () => {
             <Route
                 path="/"
                 element={
-                    <Layout
-                        statusMessage={statusMessage}
-                        statusType={statusType}
-                    >
+                    <Layout statusMessage={statusMessage} statusType={statusType}>
                         <RecommendationForm onSearch={handleSearch} loading={loading} />
                         <RecommendationTable items={recommendations} />
                     </Layout>

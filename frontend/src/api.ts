@@ -97,3 +97,35 @@ export async function updateMinCommon(
     });
     return handleResponse<MinCommonConfig>(resp);
 }
+
+
+export interface BookSuggestion {
+    book_id: number;
+    title: string;
+    author: string | null;
+}
+
+export async function suggestBooks(
+    q: string,
+    limit = 10
+): Promise<BookSuggestion[]> {
+    if (!q || q.length < 2) {
+        return [];
+    }
+
+    const params = new URLSearchParams({
+        q,
+        limit: String(limit),
+    });
+
+    const resp = await fetch(
+        `${API_BASE}/recommendations/suggest-titles?${params.toString()}`
+    );
+
+    if (!resp.ok) {
+        // For autocomplete, failing silently is fine
+        return [];
+    }
+
+    return (await resp.json()) as BookSuggestion[];
+}

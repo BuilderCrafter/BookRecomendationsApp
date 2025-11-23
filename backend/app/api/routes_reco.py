@@ -48,3 +48,53 @@ def recommend(
     # if we had fewer cached, replace with the bigger list; else create new
     set_json(cache_key, {"items": recs}, ttl_sec=3600)
     return recs
+
+
+class TitleSuggestion(BaseModel):
+    book_id: int
+    title: str
+    author: str | None = None
+
+
+@router.get("/suggest-titles", response_model=list[TitleSuggestion])
+def suggest_titles(
+    request: Request,
+    q: str = Query(..., min_length=2, description="Partial book title"),
+    limit: int = Query(10, ge=1, le=50),
+):
+    """
+    Autocomplete suggestions using the in-memory artifact
+    """
+    art = request.app.state.artifact
+    if art is None:
+        raise HTTPException(
+            status_code=503,
+            detail="Artifact not built yet. Call /admin/refresh first.",
+        )
+
+    norm_q = q.strip().lower()
+    if not norm_q:
+        return []
+
+    # Search in the in-memory title map
+    matches: list[tuple[int, str]] = []
+    for book_id, title in art.title_map.items():
+        if norm_q==title[:len(norm_q)].lower():
+            matches.append((book_id, title))
+
+    # Simple sorting: alphabetical by title
+    matches.sort(key=lambda x: x[1])
+
+    suggestions: list[TitleSuggestion] = []
+    for book_id, title in matches[:limit]:
+        author = art.author_map.get(book_id)
+        suggestions.append(
+            TitleSuggestion(
+                book_id=int(book_id),
+                title=title,
+                author=author,
+            )
+        )
+
+    return suggestions
+

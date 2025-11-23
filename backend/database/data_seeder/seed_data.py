@@ -124,6 +124,129 @@ def copy_dataframe_into_sql(conn: Connection, df: pd.DataFrame, table: str):
             cp.write(csv_bytes)
 
 
+def dedupe_books_and_merge_ratings():
+    """
+    Collapse duplicate books (same title) into the oldest edition and
+    rebuild both books and ratings tables from canonical data.
+
+    - Canonical book per title = smallest non-zero pub_year; if all are
+      0/NULL, the smallest book_id wins.
+    """
+    with engine.begin() as conn:
+        # 1) Build book -> canonical_book mapping for every book row
+        conn.execute(text("""
+            CREATE TEMP TABLE book_canonical_map AS
+            WITH ranked AS (
+                SELECT
+                    book_id,
+                    title,
+                    pub_year,
+                    ROW_NUMBER() OVER (
+                        PARTITION BY title
+                        ORDER BY
+                            CASE
+                                WHEN pub_year IS NULL OR pub_year = 0 THEN 1
+                                ELSE 0
+                            END,
+                            pub_year,
+                            book_id
+                    ) AS rn
+                FROM books
+            ),
+            canonical AS (
+                SELECT
+                    book_id AS canonical_book_id,
+                    title
+                FROM ranked
+                WHERE rn = 1
+            )
+            SELECT
+                r.book_id,
+                c.canonical_book_id
+            FROM ranked r
+            JOIN canonical c
+              ON r.title = c.title;
+        """))
+
+        dupes = conn.execute(text("""
+            SELECT COUNT(*) FROM book_canonical_map
+            WHERE canonical_book_id <> book_id;
+        """)).scalar()
+
+        print(f"[dedupe] found {dupes} duplicate book IDs by title. Merging duplicates")
+
+        if dupes and dupes > 0:
+            # Canonical books snapshot: one row per canonical_book_id
+            conn.execute(text("""
+                CREATE TEMP TABLE books_canonical AS
+                SELECT DISTINCT ON (m.canonical_book_id)
+                    b.book_id,
+                    b.isbn,
+                    b.title,
+                    b.author,
+                    b.pub_year,
+                    b.publisher
+                FROM books b
+                JOIN book_canonical_map m
+                  ON b.book_id = m.canonical_book_id
+                ORDER BY m.canonical_book_id;
+            """))
+
+            # Merged ratings snapshot: map to canonical book_ids & collapse duplicates
+            conn.execute(text("""
+                CREATE TEMP TABLE ratings_merged AS
+                WITH mapped AS (
+                    SELECT
+                        r.user_id,
+                        COALESCE(m.canonical_book_id, r.book_id) AS book_id,
+                        r.rating
+                    FROM ratings r
+                    LEFT JOIN book_canonical_map m
+                      ON r.book_id = m.book_id
+                )
+                SELECT
+                    user_id,
+                    book_id,
+                    MAX(rating) AS rating   -- or AVG(rating) if you prefer
+                FROM mapped
+                GROUP BY user_id, book_id;
+            """))
+
+            # Truncate both tables
+            conn.execute(text("TRUNCATE TABLE ratings, books;"))
+
+            # Refill from canonical snapshots
+            conn.execute(text("""
+                INSERT INTO books (book_id, isbn, title, author, pub_year, publisher)
+                SELECT
+                    book_id, isbn, title, author, pub_year, publisher
+                FROM books_canonical;
+            """))
+
+            conn.execute(text("""
+                INSERT INTO ratings (user_id, book_id, rating)
+                SELECT user_id, book_id, rating
+                FROM ratings_merged;
+            """))
+
+            # Fix the sequence on books.book_id so future inserts work
+            conn.execute(text("""
+                SELECT setval(
+                    pg_get_serial_sequence('books', 'book_id'),
+                    COALESCE((SELECT MAX(book_id) FROM books), 1),
+                    true
+                );
+            """))
+
+            # Clean up temp tables
+            conn.execute(text("DROP TABLE ratings_merged;"))
+            conn.execute(text("DROP TABLE books_canonical;"))
+
+        # Drop mapping
+        conn.execute(text("DROP TABLE IF EXISTS book_canonical_map;"))
+
+
+
 def main():
     # Call arguments
     ap = argparse.ArgumentParser(description="Bulk seed books and ratings (cp1251, ';').")
@@ -133,7 +256,7 @@ def main():
     ap.add_argument("--encoding", default=DEFAULT_ENCODING)
     args = ap.parse_args()
 
-    # Books
+    # Load and clean books
     with engine.begin() as conn:
         count = conn.execute(text("SELECT COUNT(*) FROM books")).scalar()
     if count and count >0:
@@ -146,7 +269,7 @@ def main():
             copy_dataframe_into_sql(conn, books_df, "books")
         print("[books] COPY complete.")
 
-    # Ratings
+    # Load and clean ratings
     with engine.begin() as conn:
         count = conn.execute(text("SELECT COUNT(*) FROM ratings")).scalar()
     if count and count > 0:
@@ -158,6 +281,11 @@ def main():
             print(f"[ratings] read: {total_in:,} | valid (1..10): {len(ratings_df):,}")
             copy_dataframe_into_sql(conn, ratings_df, "ratings")
         print("[ratings] COPY complete.")
+
+    # Remove books with duplicate titles
+    dedupe_books_and_merge_ratings()
+
+    print("Finished seeding the db")
 
 if __name__ == "__main__":
     main()

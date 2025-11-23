@@ -60,7 +60,7 @@ services:
       - .env
     environment:
       # use APP user (has INSERT on tables and USAGE on sequences)
-      BOOKREC_DATABASE_URL: ${APP_URL}
+      BOOKREC_DATABASE_URL: ${MIGR_URL}
     working_dir: /app
     volumes:
       - ../backend:/app:ro

@@ -4,18 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1e6a858a-8a5d-490c-b2aa-d41380b2e2d6" name="Changes" comment="Slight modifications complete. Basic app complete">
-      <change afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/docs/homepage.png" afterDir="false" />
+    <list default="true" id="1e6a858a-8a5d-490c-b2aa-d41380b2e2d6" name="Changes" comment="Additional data cleaning, documentation and feature. Add deduplication step to seeding script. Add search recommendation to book-title frontend field. Add README.md">
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/app/api/routes_reco.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/app/api/routes_reco.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/database/data_seeder/seed_data.py" beforeDir="false" afterPath="$PROJECT_DIR$/backend/database/data_seeder/seed_data.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/App.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/App.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/api.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/api.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/components/RecommendationForm.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/components/RecommendationForm.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/styles.css" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/styles.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/infra/.env.example" beforeDir="false" afterPath="$PROJECT_DIR$/infra/.env.example" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/infra/docker-compose.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/infra/docker-compose.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/requirements.txt" beforeDir="false" afterPath="$PROJECT_DIR$/backend/requirements.txt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -92,7 +84,23 @@
       <option name="project" value="LOCAL" />
       <updated>1763505397630</updated>
     </task>
-    <option name="localTasksCounter" value="3" />
+    <task id="LOCAL-00003" summary="Additional data cleaning and documentation. Added deduplication step to seeding script and added README.md">
+      <option name="closed" value="true" />
+      <created>1763860307776</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1763860307777</updated>
+    </task>
+    <task id="LOCAL-00004" summary="Additional data cleaning, documentation and feature. Add deduplication step to seeding script. Add search recommendation to book-title frontend field. Add README.md">
+      <option name="closed" value="true" />
+      <created>1763860398554</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1763860398554</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -109,6 +117,8 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Finished base application version. Only slight modifications left" />
     <MESSAGE value="Slight modifications complete. Basic app complete" />
-    <option name="LAST_COMMIT_MESSAGE" value="Slight modifications complete. Basic app complete" />
+    <MESSAGE value="Additional data cleaning and documentation. Added deduplication step to seeding script and added README.md" />
+    <MESSAGE value="Additional data cleaning, documentation and feature. Add deduplication step to seeding script. Add search recommendation to book-title frontend field. Add README.md" />
+    <option name="LAST_COMMIT_MESSAGE" value="Additional data cleaning, documentation and feature. Add deduplication step to seeding script. Add search recommendation to book-title frontend field. Add README.md" />
   </component>
 </project>

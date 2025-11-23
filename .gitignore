@@ -2,7 +2,6 @@
 .vscode/
 .idea/
 
-
 # Venv
 .venv/
 
